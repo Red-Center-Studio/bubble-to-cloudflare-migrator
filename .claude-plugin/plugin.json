@@ -7,7 +7,7 @@
     "name": "Red Center Studio",
     "url": "https://redcenterstudio.com"
   },
-  "homepage": "https://redcenterstudio.com/products/no-code-migrator/",
+  "homepage": "https://redcenterstudio.com/app-mover/",
   "repository": "https://github.com/Red-Center-Studio/bubble-to-cloudflare-migrator",
   "license": "MIT",
   "keywords": [
@@ -26,7 +26,7 @@
     "nc_migrator_key": {
       "type": "string",
       "title": "Migrator API key (optional)",
-      "description": "Leave empty for the free audit, plan, 10-page preview, and 1,000-record trial. After buying a pass or credits at https://redcenterstudio.com/products/no-code-migrator/ paste your nc_ key here.",
+      "description": "Leave empty for the free audit, plan, 10-page preview, and 1,000-record trial. After buying a pass or credits at https://redcenterstudio.com/app-mover/ paste your nc_ key here.",
       "required": false,
       "sensitive": true
     }
