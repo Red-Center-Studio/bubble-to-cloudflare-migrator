@@ -81,6 +81,12 @@ claude mcp add --transport http nc-migrator https://nc.redcenterstudio.com/mcp
 
 Leave the optional `Migrator API key` (`nc_migrator_key`) blank for free discovery, the 10-page preview, and the 1,000-record trial.
 
+## Email for moved apps
+
+when the app's domain is in your own Cloudflare account and no other email key is saved, your moved app sends sign-in links and its other emails through Cloudflare Email Sending, from your own domain. No email key or outside email account is needed. A Brevo, SendGrid or similar key you save still wins. The Cloudflare token permission "Account, Email Sending, Edit" is optional; without it the app keeps the email provider it had. Cloudflare's own limits apply: transactional email only, with a daily limit that grows with use.
+
+The Bubble Data API key and every service key (Stripe, Google sign-in, email) are optional and can be added after the build.
+
 ## Bundled skills
 
 - `audit-bubble`: Read-only inventory, D1 mapping plan, and App Mover score/quote.
@@ -119,7 +125,7 @@ Leave the optional `Migrator API key` (`nc_migrator_key`) blank for free discove
 - **How it works:** Run a free read-only audit (`nc_audit`, `nc_plan`, `nc_compile_plan`) and interactive preview of up to 10 core pages (`nc_preview`), upload your `.bubble` file on a one-time `/connect` link (secrets stripped in transit), and deploy into your own Cloudflare account (`Workers`, `D1`, `R2`) with automated checks at every step. Start in the browser via [App Mover](https://redcenterstudio.com/app-mover/) or [Data Migrator](https://redcenterstudio.com/app-mover/?tab=data#run).
 - **Free (no key)**: `nc_ping`, `nc_account`, `nc_connect`, `nc_audit`, `nc_plan`, `nc_compile_plan`, `nc_changes`, `nc_basket`, `nc_finalise_quote`, **live preview of up to 10 core pages** (`nc_preview`), and **1,000-record / 250 MB data trial** (7 days, once per app).
 - **Data Migrator passes (30 days per app, USD)**: Starter `$39 USD` (up to 10,000 records, 1 GB files), Migration `$69 USD` (up to 100,000 records, 5 GB files), Large `$199 USD` (up to 500,000 records, 50 GB files).
-- **App Mover finalise (includes matching data pass + 2 rebuild rounds + 30-day fix window, USD)**: Small `$159 USD` (up to 10 pages), Standard `$299 USD` (up to 30 pages), Large `$389 USD` (up to 80 pages; 81 to 250 pages add `$3 USD` per page over 80; more than 250 pages is a custom quote; USD only), Developer mode `$45 USD`, Done-for-you from `$499 USD`. Extra apps finalised within 12 months receive 20% off capped at estimated build cost.
+- **App Mover finalise (includes matching data pass + 2 rebuild rounds + 30-day fix window, USD)**: Small `$159 USD` (up to 10 pages), Standard `$299 USD` (up to 30 pages), Large `$389 USD` (up to 80 pages; 81 to 250 pages add `$3 USD` per page over 80; more than 250 pages is a custom quote; USD only), Developer mode `$45 USD`, Done-for-you from `$899 USD`. Extra apps finalised within 12 months receive 20% off capped at estimated build cost.
 - **Credit packs**: `$25 USD`, `$100 USD` (adds `$110` credits), `$300 USD` (adds `$360` credits). Only built and automatically verified items are charged; failed checks refund automatically.
 - **What you own**: 100% of the generated TypeScript, React, Hono, and Drizzle code running in your own Cloudflare account (Workers, D1, R2) with no ongoing platform fee from Red Center Studio.
 

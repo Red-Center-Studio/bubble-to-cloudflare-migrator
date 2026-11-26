@@ -1,7 +1,7 @@
 {
   "name": "bubble-to-cloudflare-migrator",
   "displayName": "Bubble to Cloudflare Migrator",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Move a Bubble® app's data, files, and full UI and backend into your own Cloudflare account with checks at every step. Free audit, plan, 10-page preview, and 1,000-record trial; passes from $39 USD.",
   "author": {
     "name": "Red Center Studio",
