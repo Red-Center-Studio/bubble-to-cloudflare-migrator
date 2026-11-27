@@ -87,6 +87,10 @@ when the app's domain is in your own Cloudflare account and no other email key i
 
 The Bubble Data API key and every service key (Stripe, Google sign-in, email) are optional and can be added after the build.
 
+## Works alongside the Bubble MCP (optional)
+
+If the Bubble MCP is already connected in your AI assistant, `nc_move` recommends using its read-only tools (`get_app_outline`, `get_node`, `get_plugin_detail`) to check the original app before the free preview, and again at the final build for pages you flag or for buttons, elements and workflows that are missing or broken. It may help with accuracy and small details the `.bubble` file does not show. It is never required: the move never asks you to install it, never waits on it, and never uses its write tools.
+
 ## Bundled skills
 
 - `audit-bubble`: Read-only inventory, D1 mapping plan, and App Mover score/quote.
