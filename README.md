@@ -2,7 +2,7 @@
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/red-center-studio/bubble-to-cloudflare-migrator)
 
-Move a Bubble® app's **data, files, backend logic, and frontend UI** into your own Cloudflare account (Workers, D1, and R2), with verification checks at every step. Built by [Red Center Studio](https://redcenterstudio.com).
+Move a Bubble® app's **data, files, backend logic, and frontend UI** into your own Cloudflare account (Workers, D1, and R2), with verification checks at every step. Built by [Red Center Studio](https://redcenterstudio.com). Prefer to do it in the browser? [Migrate a Bubble app to code on Cloudflare](https://redcenterstudio.com/app-mover/) with a free 10-page preview.
 
 - **Remote MCP endpoint**: `https://nc.redcenterstudio.com/mcp` (Streamable HTTP)
 - **App Mover (full UI, backend, and data rebuild)**: https://redcenterstudio.com/app-mover/
