@@ -15,8 +15,8 @@ Requires uploading the app's `.bubble` export via `nc_connect(purpose: "export")
    - Call `nc_compile_plan` to review the move score, page list, and automatic vs manual features.
    - Optional `nc_changes`: queue pre-build modifications to data model fields, privacy rules, backend workflows, or pages (for example renaming fields, tightening rules, or adding routes).
    - Optional `nc_basket`: inspect or select modular add-ons (such as `admin_dashboard`, `web_analytics`, `marketing_hub`, `payments`, `bookings`, `referrals`, `ai_assistant`, `claude_connector`, `weekly_backup`, or micro UI add-ons like `theme`, `speed_search`, `accessibility`, `dark_mode`, `cookie_banner`). Only built add-ons can be charged.
-2. **Free 10-page live preview (core routes first) (`nc_preview` + `nc_preview_status`)**:
-   - Call `nc_preview` with `job_id` (and up to 10 page keys, or leave them out for the 10 core-route defaults) to rebuild and deploy a free interactive preview of up to 10 pages link before any purchase.
+2. **Free 5-page live preview (core routes first) (`nc_preview` + `nc_preview_status`)**:
+   - Call `nc_preview` with `job_id` (and up to 5 page keys, or leave them out for the 5 core-route defaults) to rebuild and deploy a free interactive preview of up to 5 pages link before any purchase.
    - Poll with `nc_preview_status` until the build completes and share the signed preview URL with the owner.
 3. **Quote & guided full move (`nc_finalise_quote` -> `nc_move`)**:
    - Call `nc_finalise_quote` to compute the exact itemized quote (finalise tier `$159` Small / `$299` Standard / `$389` Large or `$45` Developer mode (81 to 250 pages add $3 USD per page over 80; over 250 pages is a custom quote), plus selected built add-ons and any extra-app discount; includes the matching data migration pass and 2 rebuild rounds).

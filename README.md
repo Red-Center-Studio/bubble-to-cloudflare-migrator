@@ -2,7 +2,7 @@
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/red-center-studio/bubble-to-cloudflare-migrator)
 
-Move a Bubble® app's **data, files, backend logic, and frontend UI** into your own Cloudflare account (Workers, D1, and R2), with verification checks at every step. Built by [Red Center Studio](https://redcenterstudio.com). Prefer to do it in the browser? [Migrate a Bubble app to code on Cloudflare](https://redcenterstudio.com/app-mover/) with a free 10-page preview.
+Move a Bubble® app's **data, files, backend logic, and frontend UI** into your own Cloudflare account (Workers, D1, and R2), with verification checks at every step. Built by [Red Center Studio](https://redcenterstudio.com). Prefer to do it in the browser? [Migrate a Bubble app to code on Cloudflare](https://redcenterstudio.com/app-mover/) with a free 5-page preview.
 
 - **Remote MCP endpoint**: `https://nc.redcenterstudio.com/mcp` (Streamable HTTP)
 - **App Mover (full UI, backend, and data rebuild)**: https://redcenterstudio.com/app-mover/
@@ -23,7 +23,7 @@ Aims to keep the original look and behaviour: exact design tokens (`color_tokens
 ## What this plugin does
 
 1. **Data Migrator (Data, Files, Users, Privacy Rules, Redirects)**: Audits your Bubble® schema and records (`nc_audit`, `nc_plan`), creates your D1 database (`nc_schema`), exports records into R2 (`nc_export`), upserts them into D1 (`nc_load`), copies media to R2 by content hash (`nc_files`), prepares passwordless/reset user identities (`nc_users`), compiles privacy rules into default-deny `policy.ts` guards (`nc_access`), maps legacy URLs to 301 redirects (`nc_redirects`), verifies counts/checksums/FKs/files (`nc_verify`), and guides DNS cutover without ever touching DNS (`nc_cutover`).
-2. **App Mover (Full Code Rebuild & Deploy)**: Scores a `.bubble` export (`nc_compile_plan`), lets you queue cleanups (`nc_changes`) and modular add-ons (`nc_basket`), builds a **free interactive preview of up to 10 core pages** (via `nc_preview`, `nc_preview_status`), quotes the full build (`nc_finalise_quote`), and compiles + deploys the full Hono + Drizzle + React Worker into your Cloudflare account (`nc_move`).
+2. **App Mover (Full Code Rebuild & Deploy)**: Scores a `.bubble` export (`nc_compile_plan`), lets you queue cleanups (`nc_changes`) and modular add-ons (`nc_basket`), builds a **free interactive preview of up to 5 core pages** (via `nc_preview`, `nc_preview_status`), quotes the full build (`nc_finalise_quote`), and compiles + deploys the full Hono + Drizzle + React Worker into your Cloudflare account (`nc_move`).
 
 ## Requirements
 
@@ -37,7 +37,7 @@ Aims to keep the original look and behaviour: exact design tokens (`color_tokens
 
 ## Installation & API key setup
 
-All free tools (`nc_ping`, `nc_audit`, `nc_plan`, `nc_connect`, `nc_compile_plan`, `nc_changes`, `nc_basket`, `nc_finalise_quote`, `nc_preview`, `nc_preview_status`, `nc_forget`), the free 10-page preview, and the 1,000-record data trial work **without an API key**.
+All free tools (`nc_ping`, `nc_audit`, `nc_plan`, `nc_connect`, `nc_compile_plan`, `nc_changes`, `nc_basket`, `nc_finalise_quote`, `nc_preview`, `nc_preview_status`, `nc_forget`), the free 5-page preview, and the 1,000-record data trial work **without an API key**.
 
 ### Antigravity
 
@@ -79,7 +79,7 @@ Or load this standalone plugin directory directly with `claude --plugin-dir ./bu
 claude mcp add --transport http nc-migrator https://nc.redcenterstudio.com/mcp
 ```
 
-Leave the optional `Migrator API key` (`nc_migrator_key`) blank for free discovery, the 10-page preview, and the 1,000-record trial.
+Leave the optional `Migrator API key` (`nc_migrator_key`) blank for free discovery, the 5-page preview, and the 1,000-record trial.
 
 ## Email for moved apps
 
@@ -110,7 +110,7 @@ If the Bubble MCP is already connected in your AI assistant, `nc_move` recommend
 | `nc_changes` | Free (no key) | Queue structured schema, privacy, workflow, or page changes |
 | `nc_basket` | Free (no key) | Select and price modular add-ons |
 | `nc_finalise_quote` | Free (no key) | Compute itemized USD quote before paying |
-| `nc_preview` | Free (no key) | Build a free interactive live preview of up to 10 core pages on Cloudflare |
+| `nc_preview` | Free (no key) | Build a free interactive live preview of up to 5 core pages on Cloudflare |
 | `nc_preview_status` | Free (no key) | Poll preview build progress and retrieve the signed preview URL |
 | `nc_forget` | Free (no key) | Immediately delete uploaded `.bubble` export and temporary build artifacts |
 | `nc_schema` | Trial / Pass | Generate D1 SQL migrations + Drizzle schema; optionally apply to D1 |
@@ -126,8 +126,8 @@ If the Bubble MCP is already connected in your AI assistant, `nc_move` recommend
 
 ## How it works / what it costs / what you own
 
-- **How it works:** Run a free read-only audit (`nc_audit`, `nc_plan`, `nc_compile_plan`) and interactive preview of up to 10 core pages (`nc_preview`), upload your `.bubble` file on a one-time `/connect` link (secrets stripped in transit), and deploy into your own Cloudflare account (`Workers`, `D1`, `R2`) with automated checks at every step. Start in the browser via [App Mover](https://redcenterstudio.com/app-mover/) or [Data Migrator](https://redcenterstudio.com/app-mover/?tab=data#run).
-- **Free (no key)**: `nc_ping`, `nc_account`, `nc_connect`, `nc_audit`, `nc_plan`, `nc_compile_plan`, `nc_changes`, `nc_basket`, `nc_finalise_quote`, **live preview of up to 10 core pages** (`nc_preview`), and **1,000-record / 250 MB data trial** (7 days, once per app).
+- **How it works:** Run a free read-only audit (`nc_audit`, `nc_plan`, `nc_compile_plan`) and interactive preview of up to 5 core pages (`nc_preview`), upload your `.bubble` file on a one-time `/connect` link (secrets stripped in transit), and deploy into your own Cloudflare account (`Workers`, `D1`, `R2`) with automated checks at every step. Start in the browser via [App Mover](https://redcenterstudio.com/app-mover/) or [Data Migrator](https://redcenterstudio.com/app-mover/?tab=data#run).
+- **Free (no key)**: `nc_ping`, `nc_account`, `nc_connect`, `nc_audit`, `nc_plan`, `nc_compile_plan`, `nc_changes`, `nc_basket`, `nc_finalise_quote`, **live preview of up to 5 core pages** (`nc_preview`), and **1,000-record / 250 MB data trial** (7 days, once per app).
 - **Data Migrator passes (30 days per app, USD)**: Starter `$39 USD` (up to 10,000 records, 1 GB files), Migration `$69 USD` (up to 100,000 records, 5 GB files), Large `$199 USD` (up to 500,000 records, 50 GB files).
 - **App Mover finalise (includes matching data pass + 2 rebuild rounds + 30-day fix window, USD)**: Small `$159 USD` (up to 10 pages), Standard `$299 USD` (up to 30 pages), Large `$389 USD` (up to 80 pages; 81 to 250 pages add `$3 USD` per page over 80; more than 250 pages is a custom quote; USD only), Developer mode `$45 USD`, Done-for-you from `$899 USD`. Extra apps finalised within 12 months receive 20% off capped at estimated build cost.
 - **Credit packs**: `$25 USD`, `$100 USD` (adds `$110` credits), `$300 USD` (adds `$360` credits). Only built and automatically verified items are charged; failed checks refund automatically.

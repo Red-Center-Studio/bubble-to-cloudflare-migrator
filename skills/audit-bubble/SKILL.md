@@ -46,4 +46,4 @@ When the owner wants to move UI pages and workflows as code in addition to data 
 Summarize:
 - Total data types, unexposed types, record count (or note if Data API token was omitted), and recommended data pass or App Mover tier.
 - Any high-risk items (missing `app_spec` for privacy rules, wide tables, large lists, manual plugins/expressions).
-- The exact next action: either adjust `nc_plan` skip lists, start the free data trial / paid pass via `migrate-data`, or explore a free 10-page preview via `rebuild-worker`.
+- The exact next action: either adjust `nc_plan` skip lists, start the free data trial / paid pass via `migrate-data`, or explore a free 5-page preview via `rebuild-worker`.
