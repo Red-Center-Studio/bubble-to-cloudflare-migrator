@@ -1,0 +1,21 @@
+{
+  "name": "bubble-to-cloudflare-migrator",
+  "version": "0.4.2",
+  "description": "Move a Bubble app's data, files, and full UI and backend into your own Cloudflare account with checks at every step. Free audit, plan, and 5-page preview.",
+  "mcpServers": {
+    "nc-migrator": {
+      "httpUrl": "https://nc.redcenterstudio.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${NC_MIGRATOR_KEY}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Migrator API key",
+      "description": "Optional nc_... API key from https://redcenterstudio.com/app-mover/. Leave blank for free tools, the free audit, plan, 5-page preview and 1,000-record trial.",
+      "envVar": "NC_MIGRATOR_KEY",
+      "sensitive": true
+    }
+  ]
+}
