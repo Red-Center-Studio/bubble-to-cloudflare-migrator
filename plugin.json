@@ -3,11 +3,11 @@
   "name": "bubble-to-cloudflare-migrator",
   "displayName": "Bubble to Cloudflare Migrator",
   "version": "0.4.2",
-  "description": "Move a Bubble® app's data, files, and full UI and backend into your own Cloudflare account with checks at every step. Free audit, plan, and 5-page preview (core pages first).",
+  "description": "Migrate your Bubble® app for free: a free migration kit rebuilds its data, files, UI and backend as code you own, hosted in your own Cloudflare account, with checks at every step. Free for apps of up to 25 pages, with a free 5-page preview.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Audit my Bubble app and build a Cloudflare migration plan",
-    "Upload my .bubble export and preview up to 10 rebuilt pages on Cloudflare",
+    "Upload my .bubble export and preview 5 rebuilt pages for free",
     "Check my migrator account, free trial status, and pass options"
   ],
   "author": {

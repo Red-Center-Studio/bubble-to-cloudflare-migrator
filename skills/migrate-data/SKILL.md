@@ -10,7 +10,7 @@ Run this skill after auditing and agreeing on the mapping plan (`audit-bubble`).
 ## Non-negotiable rules
 
 1. **Credentials never enter chat**: Use `nc_connect` for every token (Cloudflare API token, R2 Access Key ID / Secret Access Key, Bubble Data API token). Never ask the owner to paste credentials in chat.
-2. **Explicit consent before spending**: Paid stages (`nc_schema`, `nc_export`, `nc_load`, `nc_files`, `nc_users`, `nc_access`, `nc_redirects`, `nc_verify`, `nc_cutover`) return a cost or pass estimate first unless covered by an active pass or free trial (up to 1,000 records and 250 MB of files once per app). Always show the estimate and get explicit owner approval before calling with `go_ahead: true` (or `upgrade: true` if upgrading tiers).
+2. **Explicit consent before spending**: Paid stages (`nc_schema`, `nc_export`, `nc_load`, `nc_files`, `nc_users`, `nc_access`, `nc_redirects`, `nc_verify`, `nc_cutover`) return a cost or pass estimate first unless covered by an active pass or free trial (up to 5,000 records and 1 GB of files once per app). Always show the estimate and get explicit owner approval before calling with `go_ahead: true` (or `upgrade: true` if upgrading tiers).
 3. **Overwrite safety**: Never pass `truncate_first: true` to `nc_load` without explicit owner confirmation AND `confirm_overwrite: true`.
 4. **No password migration**: Tell the owner upfront that Bubble does not export password hashes, so `nc_users` prepares login identities (`magic_link` or `reset_email`) without sending emails.
 5. **Owner controls DNS**: `nc_cutover` never modifies DNS or the source app. Keep rollback steps visible throughout and call `nc_cutover(complete: true, confirm_cutover: true)` only after live cutover is verified.
@@ -25,7 +25,7 @@ Run this skill after auditing and agreeing on the mapping plan (`audit-bubble`).
      3. Open **R2 Object Storage -> Overview -> Manage R2 API Tokens -> Create User API token** (or **Create Account API token**).
      4. Choose **Object Read & Write**, select **Apply to specific buckets only**, tick the new bucket, and click **Create API Token**.
      5. On the confirmation screen, scroll past the `cfat_` Token value to **Use the following credentials for S3 clients** and copy the 32-character **Access Key ID** and 64-character **Secret Access Key**.
-   - Optionally call `nc_account` to confirm free trial eligibility, active passes, or credit balance.
+   - Optionally call `nc_account` to confirm free trial eligibility or active passes.
 2. **Schema (`nc_schema`)**:
    - Generate SQL migrations and Drizzle schema under `nc/<job>/schema/` in R2.
    - Use `apply: true` (with `database_name` if specified) to create the D1 database and apply migrations. Idempotent and safe to re-run.
