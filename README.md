@@ -5,7 +5,7 @@
 Migrate your Bubble® app for free: a free migration kit moves your app's **data, files, backend logic, and frontend UI** into code you own, hosted in your own Cloudflare account (Workers, D1, and R2), with verification checks at every step. Free for apps of up to 25 pages. Built by [Red Center Studio](https://redcenterstudio.com). Prefer to do it in the browser? [Get the free Bubble migration kit](https://redcenterstudio.com/app-mover/) and start with a free 5-page preview.
 
 - **Remote MCP endpoint**: `https://nc.redcenterstudio.com/mcp` (Streamable HTTP)
-- **App Mover (full UI, backend, and data rebuild)**: https://redcenterstudio.com/app-mover/
+- **App Mover (full UI, backend, and data rebuild)**: https://redcenterstudio.com/app-mover/free-kit/
 - **Data Migrator (schema, records, files, privacy rules, redirects)**: https://redcenterstudio.com/app-mover/?tab=data#run
 - **Privacy policy**: https://redcenterstudio.com/privacy/
 - **Terms**: https://redcenterstudio.com/terms/
