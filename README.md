@@ -12,14 +12,6 @@ Migrate your Bubble® app for free: a free migration kit moves your app's **data
 - **License**: [MIT](LICENSE)
 - **Support and security contact**: hello@redcenterstudio.com
 
-## Walkthrough & visual parity
-
-> [Watch the 50-second captioned walkthrough video (MP4)](docs/walkthrough.mp4) | [Download VTT captions](docs/walkthrough.vtt)
-
-[![Original Bubble app vs Migrated Cloudflare Workers comparison](docs/parity-comparison.png)](docs/walkthrough.mp4)
-
-Aims to keep the original look and behaviour: exact design tokens (`color_tokens`, `color_tokens_user`, `font_tokens`, `font_tokens_user`), Google Fonts typography, crisp icon mapping, mobile layout checks, and theme-locked styling.
-
 ## What this plugin does
 
 1. **Data Migrator (Data, Files, Users, Privacy Rules, Redirects)**: Audits your Bubble® schema and records (`nc_audit`, `nc_plan`), creates your D1 database (`nc_schema`), exports records into R2 (`nc_export`), upserts them into D1 (`nc_load`), copies media to R2 by content hash (`nc_files`), prepares passwordless/reset user identities (`nc_users`), compiles privacy rules into default-deny `policy.ts` guards (`nc_access`), maps legacy URLs to 301 redirects (`nc_redirects`), verifies counts/checksums/FKs/files (`nc_verify`), and guides DNS cutover without ever touching DNS (`nc_cutover`).
@@ -27,7 +19,7 @@ Aims to keep the original look and behaviour: exact design tokens (`color_tokens
 
 ## Requirements
 
-- A Bubble® app (Data API access for live record migration; Bubble's **Starter plan or higher** is required by Bubble to export your `.bubble` app JSON from Settings -> General for full UI/workflow scoring and App Mover builds). Both `https://your-app.bubbleapps.io` / custom domains and full Bubble Editor URLs (`https://bubble.io/page?id=your-app...`) work, and `.bubble` exports up to **500 MB** stream directly with secrets stripped in transit.
+- A Bubble® app (Data API access for live record migration; the `.bubble` app file, exported from Settings -> General, is needed for full UI and workflow scoring and App Mover builds; exporting it may need a paid Bubble plan, so check what your plan allows). Both `https://your-app.bubbleapps.io` / custom domains and full Bubble Editor URLs (`https://bubble.io/page?id=your-app...`) work, and `.bubble` exports up to **500 MB** stream directly with secrets stripped in transit.
 - A Cloudflare account with API token permissions for D1 and R2 (plus Workers Scripts and Queues for full App Mover deployment). Tokens are typed **only** on the one-time secure page created by `nc_connect`, never in chat.
   1. Open **Cloudflare Dashboard -> R2 Object Storage** (enable R2 if prompted; first 10 GB/month is free).
   2. Click **Create bucket**, enter a lowercase name (letters, digits, hyphens), leave Location **Automatic** and Storage Class **Standard**, and click **Create bucket**.
@@ -83,7 +75,7 @@ Leave the optional `Migrator API key` (`nc_migrator_key`) blank for free discove
 
 ## Email for moved apps
 
-when the app's domain is in your own Cloudflare account and no other email key is saved, your moved app sends sign-in links and its other emails through Cloudflare Email Sending, from your own domain. No email key or outside email account is needed. A Brevo, SendGrid or similar key you save still wins. The Cloudflare token permission "Account, Email Sending, Edit" is optional; without it the app keeps the email provider it had. Cloudflare's own limits apply: transactional email only, with a daily limit that grows with use.
+When the app's domain is in your own Cloudflare account and no other email key is saved, your moved app sends sign-in links and its other emails through Cloudflare Email Sending, from your own domain. No email key or outside email account is needed. A Brevo, SendGrid or similar key you save still wins. The Cloudflare token permission "Account, Email Sending, Edit" is optional; without it the app keeps the email provider it had. Cloudflare's own limits apply: transactional email only, with a daily limit that grows with use.
 
 The Bubble Data API key and every service key (Stripe, Google sign-in, email) are optional and can be added after the build.
 
@@ -124,15 +116,11 @@ If the Bubble MCP is already connected in your AI assistant, `nc_move` recommend
 | `nc_cutover` | Trial / Pass | Return cutover + delta + rollback checklist; `complete` + `confirm_cutover` purges credentials |
 | `nc_move` | App Mover | One-step guided migration, full Worker + React build, verification, and Cloudflare deploy |
 
-## How it works / what it costs / what you own
+## How it works and what you own
 
 - **How it works:** Run a free read-only audit (`nc_audit`, `nc_plan`, `nc_compile_plan`) and interactive preview of up to 5 core pages (`nc_preview`), upload your `.bubble` file on a one-time `/connect` link (secrets stripped in transit), and deploy into your own Cloudflare account (`Workers`, `D1`, `R2`) with automated checks at every step. Start in the browser via [App Mover](https://redcenterstudio.com/app-mover/) or [Data Migrator](https://redcenterstudio.com/app-mover/?tab=data#run).
 - **Free tools (no key)**: `nc_ping`, `nc_account`, `nc_connect`, `nc_audit`, `nc_plan`, `nc_compile_plan`, `nc_changes`, `nc_basket`, `nc_finalise_quote`, and the **live preview of up to 5 core pages** (`nc_preview`).
-- **Free migration kit (USD)**: apps of up to 25 pages are free, with no card needed. Every page is built for you; workflows are left for you to finish, with a detailed handover prompt for your own AI coding agent and a report of what moved and what did not. A free 5-page preview comes first.
-- **Bigger apps**: 26 to 100 pages is `$49.99 USD` one time (includes a data pass of up to 10,000 records and 1 GB of files). Over 100 pages, ask for a free quote.
-- **Done for you**: we finish the app for you from `$199 USD`, then a custom quote, through the [free quote form](https://redcenterstudio.com/services/website-migrations/).
-- **Fable Polish**: `$79 USD` for 15 extra polish rounds in the editor. It is the only add-on.
-- **Data move**: free trial of up to 5,000 records and 1 GB of files, once per app. Bigger data moves are included with the paid kit or quoted free.
+- **Free migration kit**: every page is built for you; workflows are left for you to finish, with a detailed handover prompt for your own AI coding agent and a report of what moved and what did not. A free 5-page preview comes first. The [free Bubble migration kit page](https://redcenterstudio.com/app-mover/free-kit/) has the current limits and prices, and `nc_finalise_quote` shows the exact total for your app before anything is charged.
 - **What you own**: 100% of the generated TypeScript, React, Hono, and Drizzle code, hosted in your own Cloudflare account (Workers, D1, R2) with no ongoing platform fee from Red Center Studio.
 
 ## Security, privacy & license

@@ -30,7 +30,7 @@ Use this skill when the owner asks to audit a Bubble® app, estimate migration e
 
 ## Workflow B: Full App Mover readiness score (`.bubble` export)
 
-When the owner wants to move UI pages and workflows as code in addition to data (requires a Bubble Starter plan or higher to export the `.bubble` file from Bubble Settings -> General):
+When the owner wants to move UI pages and workflows as code in addition to data (the `.bubble` file is exported from Bubble Settings -> General; exporting may need a paid Bubble plan):
 
 1. Call `nc_connect` with `purpose: "export"` (and existing `job_id`, or `app_base_url` + `version` for a new job).
 2. Instruct the owner to upload their `.bubble` export file on the returned secure link (`settings.secure` secrets are stripped in transit before storage, never saved or logged).
@@ -39,7 +39,7 @@ When the owner wants to move UI pages and workflows as code in addition to data 
    - Per-page and reusable readiness breakdown,
    - Automatic replacements vs manual items (HTML blocks, unsupported plugins, complex rules),
    - Re-enterable secret names stripped during upload,
-   - Kit quote: free for apps of up to 25 pages, `$49.99 USD` for 26 to 100 pages, a free quote above 100 pages. Every app gets a free preview of 5 core pages first. Pages are built; workflows are left for the owner to finish with the handover prompt, or the studio finishes the app from `$199 USD` by free quote.
+   - Kit quote, as `nc_compile_plan` returns it (quote only the tool's price, never one from memory). Every app gets a free preview of 5 core pages first. Pages are built; workflows are left for the owner to finish with the handover prompt, or the studio can finish the app through its free quote form.
 
 ## Reporting back
 
